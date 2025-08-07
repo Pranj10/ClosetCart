@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>ClosetCart</title>
+</head>
+<body>
+    <h1>Welcome to ClosetCart!</h1>
+    <h2>Our Products:</h2>
+    <ul>
+        {% for product in products %}
+            <li>
+                <strong>{{ product.name }}</strong><br>
+                {{ product.description }}<br>
+                Price: ₹{{ product.price }}<br>
+                {% if product.image %}
+                    <img src="{{ product.image.url }}" width="150">
+                {% endif %}
+            </li>
+        {% empty %}
+            <li>No products available.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
